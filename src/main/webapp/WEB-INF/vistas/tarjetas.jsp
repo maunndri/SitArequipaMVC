@@ -4,34 +4,58 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIT Arequipa - Tarjetas activas</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilos.css">
 </head>
 <body>
+<header class="sit-header">
+    <div class="sit-header-inner">
+        <a href="${pageContext.request.contextPath}/app/dashboard" class="sit-brand">
+            <img src="${pageContext.request.contextPath}/img/logo-sit.png" alt="SIT Arequipa" class="logo-dashboard" height="54" width="96">
+            <span class="sit-brand-divider"></span>
+            <span class="sit-brand-text">
+                <span class="sit-brand-title">Sistema Integrado de Transporte</span>
+                <span class="sit-brand-subtitle">Padrón de Tarjetas y Pasajeros</span>
+            </span>
+        </a>
+        <nav class="sit-nav">
+            <a href="${pageContext.request.contextPath}/app/dashboard">Inicio</a>
+            <a href="${pageContext.request.contextPath}/app/emision">Emisión</a>
+            <a href="${pageContext.request.contextPath}/app/recargas">Recargas</a>
+            <a href="${pageContext.request.contextPath}/app/lector">Lector</a>
+            <a href="${pageContext.request.contextPath}/app/tarjetas" class="activo">Tarjetas</a>
+        </nav>
+    </div>
+</header>
+
 <div class="container wide">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <h1>Tarjetas Activas y Pasajeros</h1>
-        <div style="display: flex; gap: 8px;">
-            <a href="${pageContext.request.contextPath}/app/reporte" class="btn-accion" style="padding: 9px 14px; background: #2563eb; color: #ffffff; font-weight: bold;">📊 Exportar Excel (POI)</a>
-            <a href="${pageContext.request.contextPath}/app/emision" class="btn-accion" style="padding: 9px 14px; background: #10b981; color: #04130d; font-weight: bold;">+ Emitir nueva</a>
+    <div class="page-header">
+        <div class="page-title-group">
+            <h1><span class="title-accent"></span>Tarjetas Activas y Pasajeros</h1>
+            <p class="sub">Consulta de tarjetas emitidas vinculadas a sus respectivos usuarios titulares.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <a href="${pageContext.request.contextPath}/app/dashboard" class="link-volver">&larr; Inicio</a>
+            <a href="${pageContext.request.contextPath}/app/reporte" class="btn-accion primario-azul">📊 Exportar Excel (POI)</a>
+            <a href="${pageContext.request.contextPath}/app/emision" class="btn-accion primario-naranja">+ Emitir nueva</a>
         </div>
     </div>
-    <p><a href="${pageContext.request.contextPath}/app/dashboard">&larr; Volver al inicio</a></p>
 
-    <div class="buscador-wrap" style="margin-top: 16px;">
-        <p class="sub" style="margin: 0;">Consulta de tarjetas emitidas vinculadas a sus respectivos usuarios titulares.</p>
+    <div class="buscador-wrap">
+        <span style="font-size: 13.5px; font-weight: 600; color: var(--text-secondary);">Filtrado rápido del padrón SIT</span>
         <input type="text" id="filtroTarjetas" placeholder="🔍 Buscar por UID, nombre o DNI...">
     </div>
 
     <c:choose>
         <c:when test="${empty tarjetas}">
-            <div class="alerta" style="background: #171a21; border: 1px dashed #2b303b; text-align: center; color: #9aa3af; padding: 24px;">
+            <div class="alerta" style="background: var(--bg-subtle); border: 1.5px dashed var(--border-color); text-align: center; color: var(--text-muted); padding: 28px;">
                 No hay tarjetas registradas aún.<br><br>
-                <a href="${pageContext.request.contextPath}/app/emision" class="btn-accion" style="padding: 8px 16px; background: #10b981; color: #04130d; font-weight: bold;">Emitir la primera tarjeta</a>
+                <a href="${pageContext.request.contextPath}/app/emision" class="btn-accion primario-naranja">Emitir la primera tarjeta</a>
             </div>
         </c:when>
         <c:otherwise>
-            <div style="overflow-x: auto;">
+            <div class="table-wrap">
                 <table id="tablaTarjetas">
                     <thead>
                         <tr>
@@ -49,15 +73,15 @@
                         <c:forEach var="t" items="${tarjetas}">
                             <tr>
                                 <td>
-                                    <strong style="font-family: Consolas, monospace; color: #6ee7b7;"><c:out value="${t.numero()}"/></strong>
+                                    <span class="uid-chip"><c:out value="${t.numero()}"/></span>
                                 </td>
                                 <td>
-                                    <strong><c:out value="${t.nombrePasajero()}"/></strong>
+                                    <strong style="color: var(--text-main);"><c:out value="${t.nombrePasajero()}"/></strong>
                                     <c:if test="${t.email() ne '-'}">
-                                        <br><small style="color: #64748b;"><c:out value="${t.email()}"/></small>
+                                        <br><small style="color: var(--text-muted);"><c:out value="${t.email()}"/></small>
                                     </c:if>
                                 </td>
-                                <td>
+                                <td style="font-weight: 500; color: var(--text-secondary);">
                                     <c:out value="${t.tipoDocumento()}"/>: <c:out value="${t.documento()}"/>
                                 </td>
                                 <td>
@@ -86,11 +110,11 @@
                                         </c:otherwise>
                                     </c:choose>
                                 </td>
-                                <td style="color: #9aa3af; font-size: 12px;">
+                                <td style="color: var(--text-muted); font-size: 12.5px;">
                                     <c:out value="${t.fechaEmision()}"/>
                                 </td>
                                 <td style="text-align: right; white-space: nowrap;">
-                                    <a href="${pageContext.request.contextPath}/app/recargas" class="btn-accion">Recargar</a>
+                                    <a href="${pageContext.request.contextPath}/app/recargas" class="btn-accion">💳 Recargar</a>
                                 </td>
                             </tr>
                         </c:forEach>
