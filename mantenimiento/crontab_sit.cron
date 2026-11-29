@@ -1,0 +1,23 @@
+# ==============================================================================
+# SIT Arequipa MVC - Planificador de Tareas en Segundo Plano (Cron Jobs Linux)
+# Instalación: crontab /opt/sit-arequipa/mantenimiento/crontab_sit.cron
+# Sintaxis: (Minuto) (Hora) (Día_Mes) (Mes) (Día_Semana) Comando
+# ==============================================================================
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=""
+
+# 1. Verificación de Estado (Heartbeat) y Limpieza de Sesiones/Intentos Expirados (cada 15 min)
+*/15 * * * * curl -fsS -m 10 "http://localhost:8080/app/monitoreo?accion=heartbeat" >> /var/log/sit_heartbeat.log 2>&1
+
+# 2. Resumen de Operaciones Diario: Consolidación automática de liquidaciones a las 23:59 hrs
+59 23 * * * java -jar /opt/sit-arequipa/SitArequipaMVC-1.0-SNAPSHOT-uber.jar --consolidar-diario >> /var/log/sit_cron.log 2>&1
+
+# 3. Respaldo Nocturno Diario (Regla 3-2-1 + Checksum SHA-256 de BD y /uploads) a las 02:00 AM
+0 2 * * * /opt/sit-arequipa/mantenimiento/backup_db.sh >> /var/log/sit_backup.log 2>&1
+
+# 4. Depuración de Archivos Temporales (/tmp Excel/PDF) y Rotación de Logs > 30 días a las 03:30 AM
+30 3 * * * /opt/sit-arequipa/mantenimiento/clean_old_logs.sh >> /var/log/sit_cleanup.log 2>&1
+
+# 5. Mantenimiento Preventivo Semanal de Base de Datos (Domingos a las 04:00 AM)
+0 4 * * 0 psql -U postgres -d sitdb -f /opt/sit-arequipa/sql/maintenance_db.sql >> /var/log/sit_db_maint.log 2>&1

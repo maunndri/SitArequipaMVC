@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration scan="true" scanPeriod="30 seconds">
 
-    <!-- Propiedad de ruta base de logs (Sección 2.7.4 y 2.8.5) -->
+    <!-- Propiedad de ruta base de logs (Sección 2.7.4, 2.8.5 y Monitoreo en Producción) -->
     <property name="LOG_DIR" value="${user.home}/logs/sit-arequipa" />
+    <property name="AUDIT_LOCAL_DIR" value="logs" />
+
+    <!-- Patrón estructurado con Mapped Diagnostic Context (MDC): txId, usuario, rol e IP -->
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [txId=%X{txId:-SYSTEM} user=%X{usuario:-ANONIMO} rol=%X{rol:-N/A} ip=%X{ip:-127.0.0.1}] %logger{36} - %msg%n" />
 
     <!-- 1. Appender para consola estándar -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <pattern>${LOG_PATTERN}</pattern>
             <charset>UTF-8</charset>
         </encoder>
     </appender>
 
-    <!-- 2. Appender rotativo con particionamiento por tamaño y tiempo (Sección 2.8.5) -->
+    <!-- 2. Appender rotativo general con particionamiento por tamaño (10MB) y tiempo (Sección 2.8.5) -->
     <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_DIR}/sit-arequipa.log</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
@@ -26,15 +31,36 @@
             <totalSizeCap>2GB</totalSizeCap>
         </rollingPolicy>
         <encoder>
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <pattern>${LOG_PATTERN}</pattern>
             <charset>UTF-8</charset>
         </encoder>
     </appender>
 
-    <!-- Nivel raíz: INFO para registrar eventos transaccionales y auditoría -->
+    <!-- 3. Bitácora de Auditoría en Producción (logs/auditoria.log) con MDC y rotación OWASP -->
+    <appender name="AUDITORIA" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${AUDIT_LOCAL_DIR}/auditoria.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${AUDIT_LOCAL_DIR}/auditoria-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>2GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- Logger dedicado de auditoría OWASP / transacciones clave -->
+    <logger name="AUDITORIA_SIT" level="INFO" additivity="true">
+        <appender-ref ref="AUDITORIA" />
+    </logger>
+
+    <!-- Nivel raíz: INFO para registrar eventos transaccionales, monitoreo y auditoría -->
     <root level="INFO">
         <appender-ref ref="CONSOLE" />
         <appender-ref ref="FILE" />
+        <appender-ref ref="AUDITORIA" />
     </root>
 
 </configuration>

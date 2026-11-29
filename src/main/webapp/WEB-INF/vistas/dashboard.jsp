@@ -92,6 +92,15 @@
                     <span class="menu-card-desc">Exportación contable de operaciones en formato Apache POI SXSSF.</span>
                 </a>
             </li>
+            <c:if test="${rolUsuario eq 'ADMINISTRADOR' or rolUsuario eq 'PERSONAL_CONTROL'}">
+                <li>
+                    <a href="${pageContext.request.contextPath}/app/monitoreo">
+                        <span class="menu-card-icon">🛠️</span>
+                        <span class="menu-card-title">Monitoreo y Mantenimiento</span>
+                        <span class="menu-card-desc">Salud JVM/SO, bitácora MDC (logs/auditoria.log), Cron Jobs y backups SHA-256.</span>
+                    </a>
+                </li>
+            </c:if>
         </ul>
     </c:if>
 </div>

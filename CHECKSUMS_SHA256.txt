@@ -1,0 +1,4 @@
+# SIT Arequipa MVC - Codigos de Verificacion de Integridad SHA-256 (Proyecto Final Integrador I)
+f344181dd40299c2baf9b6e338566568c961deb639d935ca5a5caa1c2a00586a  target/SitArequipaMVC.war
+c83fcf54832f013626170fd1a764610f70bd592ed560fa2c5712c1be61f5a699  target/SitArequipaMVC-uber.jar
+3ee21b36749cd53a63d43a1409330e30ca33e2bbece703d555e0dbb66a479cf6  Proyecto_Final_Integrador_I.docx

@@ -22,6 +22,7 @@ public class PermisosAcceso {
         reglas.put("/app/lector",    EnumSet.of(Rol.ADMINISTRADOR, Rol.OPERADOR_PV));
         reglas.put("/app/tarjetas",  EnumSet.allOf(Rol.class));
         reglas.put("/app/reporte",   EnumSet.allOf(Rol.class));
+        reglas.put("/app/monitoreo", EnumSet.of(Rol.ADMINISTRADOR, Rol.PERSONAL_CONTROL));
     }
 
     public boolean permitido(String rutaSinContexto, Rol rol) {

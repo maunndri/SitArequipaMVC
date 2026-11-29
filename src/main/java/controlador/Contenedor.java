@@ -30,6 +30,8 @@ public class Contenedor {
     public final TokenService tokens;
     public final PermisosAcceso permisos = new PermisosAcceso();
     public final CsrfTokens csrf;
+    public final MonitoreoServicio monitoreo = new MonitoreoServicio();
+    public final MantenimientoServicio mantenimiento = new MantenimientoServicio();
     /** Cookies con atributo Secure (solo HTTPS). Activar en producción: SIT_COOKIE_SECURE=true */
     public final boolean cookieSegura;
     private final boolean baseDatosActiva;
@@ -137,6 +139,10 @@ public class Contenedor {
             this.lector = new LectorServicio(tarjetas, rutas, lectores,
                 new Fakes.ViajeFake(), bitacora, new PoliticaTarifaBase(), tx);
         }
+        this.monitoreo.registrarEventoAuditoria(
+            "INFO", "INICIO_SISTEMA",
+            "Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=" + this.baseDatosActiva + ")"
+        );
     }
 
     /** Lee una variable de entorno o propiedad de sistema (-Dclave=valor). */

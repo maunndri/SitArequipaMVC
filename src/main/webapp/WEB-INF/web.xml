@@ -23,6 +23,10 @@
         <filter-name>AutenticacionFilter</filter-name>
         <filter-class>filtro.AutenticacionFilter</filter-class>
     </filter>
+    <filter>
+        <filter-name>MdcMonitoreoFilter</filter-name>
+        <filter-class>filtro.MdcMonitoreoFilter</filter-class>
+    </filter>
     <filter-mapping>
         <filter-name>CabecerasSeguridadFilter</filter-name>
         <url-pattern>/*</url-pattern>
@@ -38,6 +42,10 @@
     <filter-mapping>
         <filter-name>AutenticacionFilter</filter-name>
         <url-pattern>/app/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>MdcMonitoreoFilter</filter-name>
+        <url-pattern>/*</url-pattern>
     </filter-mapping>
 
     <!-- HTTPS obligatorio: Tomcat redirige HTTP -> HTTPS (connector redirectPort) -->

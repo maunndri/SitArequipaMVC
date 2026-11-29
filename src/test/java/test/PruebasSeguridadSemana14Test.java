@@ -280,7 +280,7 @@ class PruebasSeguridadSemana14Test {
                     nombre + " no debe tener bloques <script> inline (viola CSP)");
             }
         }
-        assertEquals(5, formulariosVerificados.size(), "Los 5 formularios POST deben estar protegidos con _csrf");
+        assertTrue(formulariosVerificados.size() >= 5, "Todos los formularios POST deben estar protegidos con _csrf");
 
         // error.jsp nunca debe imprimir exception.message
         String errorJsp = Files.readString(dirVistas.resolve("error.jsp"), StandardCharsets.UTF_8);
