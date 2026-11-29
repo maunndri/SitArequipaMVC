@@ -52,6 +52,7 @@ public class Contenedor {
                 usarBD = true;
                 LOG.info("Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.");
             }
+            sincronizarRutasWikiRoutesEnPostgreSQL(s.conexion());
         } catch (Exception e) {
             LOG.warn("No se pudo conectar a PostgreSQL: {}. Se utilizará el modo en memoria hasta que la base de datos esté lista.", e.getMessage());
             usarBD = false;
@@ -170,6 +171,48 @@ public class Contenedor {
 
     public boolean isBaseDatosActiva() {
         return baseDatosActiva;
+    }
+
+    /**
+     * Sincroniza automáticamente en la tabla 'ruta' y 'paradero' de PostgreSQL (sitdb en pgAdmin)
+     * las rutas y paraderos extraídos de WikiRoutes Arequipa sin borrar tus datos existentes.
+     */
+    private void sincronizarRutasWikiRoutesEnPostgreSQL(java.sql.Connection conn) {
+        String sqlRuta =
+            "INSERT INTO ruta (id_ruta, codigo_ruta, nombre_ruta, tipo_ruta, color_hex, tarifa_base, activo) "
+            + "VALUES (?, ?, ?, ?, ?, ?, TRUE) "
+            + "ON CONFLICT (id_ruta) DO UPDATE SET "
+            + "codigo_ruta = EXCLUDED.codigo_ruta, nombre_ruta = EXCLUDED.nombre_ruta, "
+            + "tipo_ruta = EXCLUDED.tipo_ruta, color_hex = EXCLUDED.color_hex, tarifa_base = EXCLUDED.tarifa_base";
+        String sqlParadero =
+            "INSERT INTO paradero (id_ruta, nombre, latitud, longitud, orden_secuencia) "
+            + "VALUES (?, ?, ?, ?, ?) "
+            + "ON CONFLICT (id_ruta, orden_secuencia) DO UPDATE SET "
+            + "nombre = EXCLUDED.nombre, latitud = EXCLUDED.latitud, longitud = EXCLUDED.longitud";
+        try (var psRuta = conn.prepareStatement(sqlRuta);
+             var psPar = conn.prepareStatement(sqlParadero)) {
+            for (WikiRoutesSitServicio.RutaWiki rw : this.wikiRoutes.listarRutas()) {
+                psRuta.setInt(1, rw.idRutaSit());
+                psRuta.setString(2, rw.codigo());
+                psRuta.setString(3, rw.nombreCompleto());
+                psRuta.setString(4, rw.tipoRuta());
+                psRuta.setString(5, rw.colorHex());
+                psRuta.setBigDecimal(6, rw.tarifaBase());
+                psRuta.executeUpdate();
+
+                for (WikiRoutesSitServicio.ParaderoWiki pw : rw.paraderosIda()) {
+                    psPar.setInt(1, rw.idRutaSit());
+                    psPar.setString(2, pw.nombre());
+                    psPar.setBigDecimal(3, BigDecimal.valueOf(pw.latitud()));
+                    psPar.setBigDecimal(4, BigDecimal.valueOf(pw.longitud()));
+                    psPar.setInt(5, pw.orden());
+                    psPar.executeUpdate();
+                }
+            }
+            LOG.info("Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).");
+        } catch (Exception ex) {
+            LOG.warn("Aviso al sincronizar rutas WikiRoutes en PostgreSQL: {}", ex.getMessage());
+        }
     }
 
     public List<TarjetaDetalle> listarTarjetasConPasajeros() {

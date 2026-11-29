@@ -189,8 +189,20 @@ INSERT INTO estado_viaje   VALUES (1,'APROBADO'), (2,'RECHAZADO');
 INSERT INTO motivo_rechazo VALUES (1,'Saldo insuficiente'), (2,'Tarjeta bloqueada'),
                                   (3,'Tarjeta no registrada'), (4,'Tarjeta anulada');
 
-INSERT INTO ruta (codigo_ruta, nombre_ruta, tipo_ruta, color_hex, tarifa_base)
-VALUES ('TRONCAL-C1', 'Río Seco - Socabaya', 'Troncal', '#108981', 1.30);
+INSERT INTO ruta (id_ruta, codigo_ruta, nombre_ruta, tipo_ruta, color_hex, tarifa_base) VALUES
+ (1,  'BT 1', 'Estación Norte Río Seco — Estación Sur Lara (Socabaya)', 'Troncal',       '#108981', 1.30),
+ (2,  'BT 2', 'Estación Sur Lara — Estación Norte Río Seco (Vía Miraflores)', 'Troncal', '#0033b8', 1.30),
+ (3,  'A 25', 'Peruarbo (Cerro Colorado) — Estación Norte Río Seco',    'Alimentadora',  '#0284c7', 1.00),
+ (4,  'A 5',  'Terminal TransCayma (1 de Junio) — Terminal Terrestre',  'Alimentadora',  '#f36f00', 1.00),
+ (5,  'T 16', 'Terminal Unión AQP (San Luis) — Terminal Terrestre',     'Estructurante', '#7c3aed', 1.00),
+ (6,  'T 7',  'Terminal ETRABUS (Los Olivos) — Estadio Melgar',         'Estructurante', '#d97706', 1.00),
+ (7,  'T 11', 'Terminal Unión Grau (Paucarpata) — 28 de Julio',         'Estructurante', '#2563eb', 1.00),
+ (8,  'A 10', 'Terminal AQP Masivo (Villa Santa Rosa) — Terminal Terrestre', 'Alimentadora', '#059669', 1.00),
+ (9,  'T 1',  'Terminal Bus Characato (Juventud Characato) — El Palomar', 'Estructurante', '#dc2626', 1.00),
+ (10, 'A 11', 'Horacio Zeballos (Socabaya) — Estación Sur Lara',        'Alimentadora',  '#0d9488', 1.00),
+ (11, 'T 19', 'Parque Acuático de Tingo — Plaza Las Américas',          'Estructurante', '#9333ea', 1.00),
+ (12, 'A 2',  'Terminal COTUM Express — Área de Biomédicas - UNSA',     'Alimentadora',  '#4ea800', 1.00);
+SELECT setval('ruta_id_ruta_seq', 12, true);
 INSERT INTO unidad (placa, modelo) VALUES ('ABC-123', 'Bus articulado demo');
 INSERT INTO lector_bus (id_lector, id_unidad) VALUES ('LECTOR-001', 1);
 
