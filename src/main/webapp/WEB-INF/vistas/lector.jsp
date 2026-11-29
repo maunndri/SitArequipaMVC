@@ -25,6 +25,7 @@
             <a href="${pageContext.request.contextPath}/app/recargas">Recargas</a>
             <a href="${pageContext.request.contextPath}/app/lector" class="activo">Lector</a>
             <a href="${pageContext.request.contextPath}/app/tarjetas">Tarjetas</a>
+            <a href="${pageContext.request.contextPath}/app/rutas">Rutas SIT</a>
         </nav>
     </div>
 </header>
@@ -55,8 +56,21 @@
         <input type="hidden" name="_csrf" value="<c:out value='${csrfToken}'/>">
         <label for="uid">UID de la tarjeta</label>
         <input id="uid" type="text" name="uid" placeholder="Ej. SIT-100001" maxlength="30" required autofocus>
-        <label for="idRuta">Ruta (ID)</label>
-        <input id="idRuta" type="text" name="idRuta" value="1" maxlength="9" required>
+        <label for="idRuta">Ruta del SIT Arequipa (WikiRoutes)</label>
+        <select id="idRuta" name="idRuta" required>
+            <c:choose>
+                <c:when test="${not empty rutasWiki}">
+                    <c:forEach var="rw" items="${rutasWiki}">
+                        <option value="<c:out value='${rw.idRutaSit()}'/>">
+                            <c:out value="${rw.codigo()}"/> (<c:out value="${rw.unidadNegocio()}"/>) · <c:out value="${rw.origen()}"/> → <c:out value="${rw.destino()}"/>
+                        </option>
+                    </c:forEach>
+                </c:when>
+                <c:otherwise>
+                    <option value="1">BT 1 (C-1) · Estación Norte Río Seco → Estación Sur Lara</option>
+                </c:otherwise>
+            </c:choose>
+        </select>
         <label for="idLector">Identificador del lector de bus</label>
         <input id="idLector" type="text" name="idLector" value="LECTOR-001" maxlength="20" required>
         <button type="submit" class="btn-naranja" style="width: 100%;">🚌 Simular lectura en unidad</button>

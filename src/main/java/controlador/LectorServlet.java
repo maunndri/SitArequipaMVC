@@ -14,6 +14,7 @@ public class LectorServlet extends BaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setAttribute("rutasWiki", contenedor().wikiRoutes.listarRutas());
         mostrar(req, resp, "lector.jsp");
     }
 
@@ -21,6 +22,7 @@ public class LectorServlet extends BaseServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
         resp.setCharacterEncoding("UTF-8");
+        req.setAttribute("rutasWiki", contenedor().wikiRoutes.listarRutas());
         try {
             int idRuta = parsearEntero(req.getParameter("idRuta"));
             ResultadoCobro r = contenedor().lector.cobrar(

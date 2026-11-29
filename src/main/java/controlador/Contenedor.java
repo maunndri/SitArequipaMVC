@@ -32,6 +32,7 @@ public class Contenedor {
     public final CsrfTokens csrf;
     public final MonitoreoServicio monitoreo = new MonitoreoServicio();
     public final MantenimientoServicio mantenimiento = new MantenimientoServicio();
+    public final WikiRoutesSitServicio wikiRoutes = new WikiRoutesSitServicio();
     /** Cookies con atributo Secure (solo HTTPS). Activar en producción: SIT_COOKIE_SECURE=true */
     public final boolean cookieSegura;
     private final boolean baseDatosActiva;
@@ -126,7 +127,9 @@ public class Contenedor {
             usuarios.datos.put("operador", new Usuario(3, 3, "operador", hasher.hash("operador"), Rol.OPERADOR_PV, true));
 
             Fakes.RutaFake rutas = new Fakes.RutaFake();
-            rutas.datos.put(1, new modelo.Ruta(1, "TRONCAL-C1", "Río Seco - Socabaya", new java.math.BigDecimal("1.30"), true));
+            for (WikiRoutesSitServicio.RutaWiki rw : this.wikiRoutes.listarRutas()) {
+                rutas.datos.put(rw.idRutaSit(), rw.aModeloRuta());
+            }
             Fakes.LectorFake lectores = new Fakes.LectorFake();
             lectores.ids.add("LECTOR-001");
 

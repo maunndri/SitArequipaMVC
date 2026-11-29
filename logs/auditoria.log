@@ -116,3 +116,113 @@ Caused by: java.sql.SQLException: ERROR: syntax error at or near "SELECT" in tab
 2026-11-29 01:03:22.767 [http-nio-8080-exec-5] INFO  [txId=TX-48979CDCFB user=admin rol=ADMINISTRADOR ip=0:0:0:0:0:0:0:1] servicio.MantenimientoServicio - [HEARTBEAT] Servicio activo. Modo: PostgreSQL JDBC (sitdb) | Tarjetas monitoreadas: 4 (latencia=1 ms)
 2026-11-29 01:04:14.758 [http-nio-8080-exec-5] INFO  [txId=TX-072FBFACDA user=admin rol=ADMINISTRADOR ip=0:0:0:0:0:0:0:1] servicio.MantenimientoServicio - [HEARTBEAT] Servicio activo. Modo: PostgreSQL JDBC (sitdb) | Tarjetas monitoreadas: 4 (latencia=1 ms)
 2026-11-29 01:04:31.955 [http-nio-8080-exec-7] INFO  [txId=TX-D5FD4BF02A user=admin rol=ADMINISTRADOR ip=0:0:0:0:0:0:0:1] servicio.MantenimientoServicio - [HEARTBEAT] Servicio activo. Modo: PostgreSQL JDBC (sitdb) | Tarjetas monitoreadas: 4 (latencia=1 ms)
+2026-11-29 01:32:25.081 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-779422
+2026-11-29 01:32:25.086 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-2G, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-599371
+2026-11-29 01:32:25.092 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-625724
+2026-11-29 01:32:25.094 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-625472
+2026-11-29 01:32:25.098 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-157800
+2026-11-29 01:32:25.142 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 2, Lector: LECTOR-001
+2026-11-29 01:32:25.143 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 99, Lector: LECTOR-001
+2026-11-29 01:32:25.147 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-9-99, Ruta: 1, Lector: LECTOR-001
+2026-11-29 01:32:25.148 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje - Tarjeta inexistente: ****-9-99
+2026-11-29 01:32:25.150 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: 04--****-C-01, Ruta: 1, Lector: LECTOR-001
+2026-11-29 01:32:25.170 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: 04--****-C-01, Nuevo Saldo: S/ 1.50
+2026-11-29 01:32:25.171 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-7-5J, Ruta: 1, Lector: LECTOR-001
+2026-11-29 01:32:25.173 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por TARJETA_BLOQUEADA - Tarjeta: ****-7-5J
+2026-11-29 01:32:25.177 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-8-6K, Ruta: 1, Lector: LECTOR-001
+2026-11-29 01:32:25.177 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por TARJETA_ANULADA - Tarjeta: ****-8-6K
+2026-11-29 01:32:25.180 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-001
+2026-11-29 01:32:25.181 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-3-1F, Nuevo Saldo: S/ 1.50
+2026-11-29 01:32:25.183 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-5-3H, Ruta: 1, Lector: LECTOR-001
+2026-11-29 01:32:25.185 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-5-3H, Nuevo Saldo: S/ 0.00
+2026-11-29 01:32:25.190 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-999
+2026-11-29 01:32:25.194 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-6-4I, Ruta: 1, Lector: LECTOR-001
+2026-11-29 01:32:25.195 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por SALDO_INSUFICIENTE - Tarjeta: ****-6-4I
+2026-11-29 01:32:25.198 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: 04--****-I-01, Ruta: 1, Lector: LECTOR-001
+2026-11-29 01:32:25.198 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: 04--****-I-01, Nuevo Saldo: S/ 1.30
+2026-11-29 01:32:25.202 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-001
+2026-11-29 01:32:25.202 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-3-1F, Nuevo Saldo: S/ 2.50
+2026-11-29 01:32:26.071 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] test.LibreriasComplementariasTest - Prueba unitaria de auditoría SLF4J completada exitosamente.
+2026-11-29 01:32:26.108 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [MANTENIMIENTO] Depuración de archivos temporales finalizada. Eliminados: 2
+2026-11-29 01:32:26.119 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [BACKUP 3-2-1] Respaldo generado: sitdb_backup_20261129_013226.sql (458 bytes) | SHA-256: 112e00858808360c738a925a54e256929bce372558217624325493e90d0a13d5
+2026-11-29 01:32:26.136 [main] INFO  [txId=TX-TEST0001 user=admin rol=ADMINISTRADOR ip=192.168.1.50] AUDITORIA_SIT - [AUDITORIA] accion=RECARGA_SALDO  [FAKE_LOG] | detalle=Tarjeta SIT-****-0001 recargada con S/ 20.00
+2026-11-29 01:32:26.136 [main] INFO  [txId=TX-TEST0001 user=admin rol=ADMINISTRADOR ip=192.168.1.50] AUDITORIA_SIT - [AUDITORIA] accion=RECARGA_SALDO  [FAKE_LOG] | detalle=Tarjeta SIT-****-0001 recargada con S/ 20.00
+2026-11-29 01:32:26.817 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [HEARTBEAT] Servicio activo. Modo: PostgreSQL JDBC (sitdb) | Tarjetas monitoreadas: 25 (latencia=1 ms)
+2026-11-29 01:32:26.857 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] filtro.CsrfFilter - Petición bloqueada por CSRF: POST /app/recargas desde 127.0.0.1
+2026-11-29 01:32:26.881 [main] ERROR [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] util.ManejadorErrores - Error inesperado [incidente 8c8a5396]
+excepcion.PersistenciaException: Fallo en SELECT * FROM usuario
+	at test.PruebasSeguridadSemana14Test.erroresSqlNoSeMuestranAlUsuarioFinal(PruebasSeguridadSemana14Test.java:130)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.sql.SQLException: ERROR: syntax error at or near "SELECT" in table usuario_secreto
+	at test.PruebasSeguridadSemana14Test.erroresSqlNoSeMuestranAlUsuarioFinal(PruebasSeguridadSemana14Test.java:127)
+	... 69 common frames omitted
+2026-11-29 01:32:26.908 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: ****-3-1F, Monto: S/ 10.00, Saldo anterior: S/ 3.50, Saldo nuevo: S/ 13.50, Comprobante: REC-20261010070000-035283
+2026-11-29 01:32:26.916 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: ****-3-1F, Monto: S/ 20.00, Saldo anterior: S/ 3.50, Saldo nuevo: S/ 23.50, Comprobante: REC-20261010070000-127832

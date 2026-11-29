@@ -21,6 +21,7 @@ public class PermisosAcceso {
         reglas.put("/app/recargas",  EnumSet.of(Rol.ADMINISTRADOR, Rol.OPERADOR_PV));
         reglas.put("/app/lector",    EnumSet.of(Rol.ADMINISTRADOR, Rol.OPERADOR_PV));
         reglas.put("/app/tarjetas",  EnumSet.allOf(Rol.class));
+        reglas.put("/app/rutas",     EnumSet.allOf(Rol.class));
         reglas.put("/app/reporte",   EnumSet.allOf(Rol.class));
         reglas.put("/app/monitoreo", EnumSet.of(Rol.ADMINISTRADOR, Rol.PERSONAL_CONTROL));
     }

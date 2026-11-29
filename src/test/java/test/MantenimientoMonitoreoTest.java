@@ -33,6 +33,10 @@ import servicio.MonitoreoServicio;
 import servicio.MonitoreoServicio.EventoAuditoriaMdc;
 import servicio.MonitoreoServicio.MetricasJvm;
 import servicio.MonitoreoServicio.SaludSistemaOperativo;
+import servicio.WikiRoutesSitServicio;
+import servicio.WikiRoutesSitServicio.CuencaSitWiki;
+import servicio.WikiRoutesSitServicio.ParaderoWiki;
+import servicio.WikiRoutesSitServicio.RutaWiki;
 import util.IntegridadSha256Util;
 
 /**
@@ -260,5 +264,49 @@ class MantenimientoMonitoreoTest {
         String pomXml = Files.readString(pomPath, StandardCharsets.UTF_8);
         assertTrue(pomXml.contains("maven-shade-plugin"),
             "pom.xml debe incluir maven-shade-plugin para empaquetado Uber-jar");
+    }
+
+    // =========================================================================
+    // 3. PRUEBAS DE INTEGRACIÓN CARTOGRÁFICA WIKIROUTES SIT AREQUIPA (/app/rutas)
+    // =========================================================================
+
+    @Test
+    @DisplayName("WikiRoutes SIT Arequipa: Carga las 11 Cuencas (C-1 a C-11) y rutas troncales/alimentadoras con coordenadas GPS")
+    void wikiRoutesSitArequipaCargaRutasYParaderosGeorreferenciados() {
+        WikiRoutesSitServicio wiki = new WikiRoutesSitServicio();
+        List<CuencaSitWiki> cuencas = wiki.listarCuencas();
+        assertEquals(11, cuencas.size(), "Debe registrar las 11 Unidades de Negocio (C-1 a C-11) del SIT Arequipa");
+
+        int totalRutasCatalogo = cuencas.stream().mapToInt(CuencaSitWiki::totalRutasActivas).sum();
+        assertEquals(79, totalRutasCatalogo, "Las 11 cuencas suman las 79 rutas urbanas activas en WikiRoutes Arequipa");
+
+        RutaWiki bt1 = wiki.buscarPorCodigo("BT 1").orElseThrow();
+        assertEquals(65425, bt1.wikiRoutesId());
+        assertEquals("C-1", bt1.unidadNegocio());
+        assertEquals(37, bt1.paraderosIda().size(), "La ruta Troncal BT 1 (Río Seco - Lara) cuenta con 37 paradas en WikiRoutes");
+
+        ParaderoWiki primerParadero = bt1.paraderosIda().get(0);
+        assertTrue(primerParadero.nombre().contains("Río Seco"));
+        assertTrue(primerParadero.latitud() < -16.30 && primerParadero.latitud() > -16.55);
+        assertTrue(primerParadero.longitud() < -71.45 && primerParadero.longitud() > -71.65);
+        assertTrue(primerParadero.urlPuntoWikiRoutes().startsWith("https://wikiroutes.info/es/maps/dir//"));
+        assertEquals("https://wikiroutes.info/es/arequipa?routes=65425", bt1.urlRutaWikiRoutes());
+    }
+
+    @Test
+    @DisplayName("WikiRoutes SIT Arequipa: Filtrado por paradero o distrito y acceso RBAC a /app/rutas")
+    void wikiRoutesFiltraPorParaderoYValidaPermisos() {
+        WikiRoutesSitServicio wiki = new WikiRoutesSitServicio();
+        List<RutaWiki> rutasUnsa = wiki.filtrarRutas("UNSA");
+        assertFalse(rutasUnsa.isEmpty(), "Debe encontrar la ruta alimentadora A 2 hacia Biomédicas - UNSA");
+        assertTrue(rutasUnsa.stream().anyMatch(r -> "A 2".equals(r.codigo())));
+
+        List<RutaWiki> rutasSabandia = wiki.filtrarRutas("Sabandía");
+        assertTrue(rutasSabandia.stream().anyMatch(r -> "T 1".equals(r.codigo())));
+
+        PermisosAcceso permisos = new PermisosAcceso();
+        assertTrue(permisos.permitido("/app/rutas", Rol.ADMINISTRADOR));
+        assertTrue(permisos.permitido("/app/rutas", Rol.OPERADOR_PV));
+        assertTrue(permisos.permitido("/app/rutas", Rol.PERSONAL_CONTROL));
     }
 }
