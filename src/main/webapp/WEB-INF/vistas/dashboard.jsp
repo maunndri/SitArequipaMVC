@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIT Arequipa - Centro de control</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/leaflet.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilos.css">
 </head>
 <body>
@@ -36,7 +37,7 @@
     <div class="page-header">
         <div class="page-title-group">
             <h1><span class="title-accent"></span>Centro de Control SIT Arequipa</h1>
-            <p class="sub">Gestión integrada de emisión de tarjetas, recargas, validación en buses, rutas WikiRoutes y liquidaciones.</p>
+            <p class="sub">Seleccione un módulo operativo de emisión, recarga, validación, rutas o liquidación.</p>
         </div>
         <span class="badge general" style="background: var(--sit-green-light); color: var(--sit-green-dark); padding: 6px 12px; font-size: 12.5px;">
             ● Servicio Operativo · Respaldo automático activo
@@ -55,10 +56,6 @@
         <div class="tarifa-pill">
             <small>Tarifa Escolar</small>
             <strong style="color: var(--sit-green-dark);">S/ 0.50</strong>
-        </div>
-        <div class="tarifa-pill">
-            <small>Red Oficial WikiRoutes SIT</small>
-            <strong style="color: var(--sit-blue);">11 Cuencas · 79 Rutas</strong>
         </div>
     </div>
 
@@ -96,8 +93,8 @@
         <li>
             <a href="${pageContext.request.contextPath}/app/rutas">
                 <span class="menu-card-icon">🗺️</span>
-                <span class="menu-card-title">Rutas y Paraderos SIT (WikiRoutes)</span>
-                <span class="menu-card-desc">Mapa interactivo de rutas troncales, estructurantes y alimentadoras de Arequipa.</span>
+                <span class="menu-card-title">Rutas y Consorcios Smart Bus</span>
+                <span class="menu-card-desc">Mapa claro de Arequipa con los consorcios C2 a C11 y sus 241 rutas por colores.</span>
             </a>
         </li>
         <li>
@@ -109,59 +106,132 @@
         </li>
     </ul>
 
-    <!-- PANEL INTERACTIVO DE RUTAS Y PARADEROS EXTRAÍDO DE WIKIROUTES EN EL CENTRO DE CONTROL -->
-    <div style="margin-top: 28px; background: #0f172a; border-radius: 16px; padding: 22px; color: #f8fafc; border: 1px solid #1e293b;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
-            <div>
-                <h2 style="margin: 0; font-size: 18px; color: #ffffff;">
-                    🗺️ Mapa de Rutas y Paraderos del SIT Arequipa (WikiRoutes)
-                </h2>
-                <p style="margin: 4px 0 0 0; font-size: 13px; color: #94a3b8;">
-                    Vista rápida de la Ruta Troncal <c:out value="${rutaDestacada.codigo()}"/> (<c:out value="${rutaDestacada.origen()}"/> &leftrightarrow; <c:out value="${rutaDestacada.destino()}"/> · <c:out value="${rutaDestacada.distanciaKm()}"/> km). Haga clic en cualquier paradero para ver sus coordenadas.
-                </p>
+    <!-- MAPA INTERACTIVO SMART BUS AREQUIPA INTEGRADO EN EL CENTRO DE CONTROL -->
+    <div class="sb-shell" style="margin-top: 24px;">
+        <div class="sb-topbar">
+            <div class="sb-topbar-center">
+                <div class="sb-logo-group" id="sbLogoBtn" title="Ver lista de consorcios y rutas de Arequipa">
+                    <span class="sb-logo-circle">🚌</span>
+                    <span class="sb-logo-title">Smart Bus</span>
+                </div>
+
+                <button type="button" class="sb-tab-pill" id="sbTabBuscar">Buscar</button>
+                <button type="button" class="sb-tab-pill activo" id="sbTabRutas">Rutas</button>
+                <button type="button" class="sb-tab-pill ver-todo" id="sbTabVerTodo">⚡ Ver Todo</button>
+
+                <div class="sb-selected-route-bar" id="sbSelectedRouteBar">
+                    <img src="" alt="" class="sb-selected-bus-img" id="sbSelectedBusImg">
+                    <span class="sb-selected-pill" id="sbSelectedPill" title="Clic para desplegar/ocultar lista de rutas">
+                        <span class="sb-color-dot" id="sbSelectedDot"></span>
+                        <span id="sbSelectedName">Cettar</span>
+                    </span>
+                </div>
             </div>
-            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                <select id="selectorRutaDashboard"
-                        data-base-url="${pageContext.request.contextPath}/app/rutas"
-                        style="margin: 0; padding: 7px 12px; border-radius: 8px; background: #1e293b; color: #f8fafc; border: 1px solid #334155; font-size: 13px;">
-                    <c:forEach var="rw" items="${rutasWiki}">
-                        <option value="<c:out value='${rw.idRutaSit()}'/>">
-                            <c:out value="${rw.codigo()}"/> (<c:out value="${rw.unidadNegocio()}"/>) - <c:out value="${rw.origen()}"/> → <c:out value="${rw.destino()}"/>
-                        </option>
-                    </c:forEach>
-                </select>
-                <a href="${pageContext.request.contextPath}/app/rutas" class="btn-accion primario-naranja" style="font-size: 13px;">
-                    Ver todas las rutas y paraderos &rarr;
-                </a>
+
+            <div class="sb-topbar-right">
+                <button type="button" class="sb-lines-toggle" id="sbLinesToggleBtn">
+                    <span id="sbLinesToggleText">241 líneas</span>
+                    <span>⌄</span>
+                </button>
             </div>
         </div>
 
-        <svg id="mapaWikiRoutes"
-             viewBox="0 0 760 360"
-             data-color="<c:out value='${rutaDestacada.colorHex()}'/>"
-             data-codigo="<c:out value='${rutaDestacada.codigo()}'/>"
-             style="width: 100%; height: auto; max-height: 320px; background: #090d16; border-radius: 10px; border: 1px solid #1e293b; display: block;">
-        </svg>
+        <div id="sbMapCanvas"
+             class="sb-map-canvas"
+             data-context-path="${pageContext.request.contextPath}"></div>
 
-        <div id="detalleParaderoSeleccionado"
-             style="margin-top: 12px; padding: 10px 14px; background: #1e293b; border-radius: 8px; font-size: 13px; color: #e2e8f0;">
-            Seleccione un nodo del trazo para consultar sus coordenadas GPS y comprobar el punto en WikiRoutes.
+        <div class="sb-floating-modal" id="sbFloatingModal">
+            <!-- VISTA 1: BUSCAR -->
+            <div id="sbViewBuscar" style="display: none;">
+                <div class="sb-search-box">
+                    <div class="sb-search-inputs">
+                        <div class="sb-input-pill">
+                            <span class="sb-dot-origin"></span>
+                            <input type="text"
+                                   id="sbInputOrigin"
+                                   list="sbArequipaPlaces"
+                                   placeholder="Origen (ej. Aeropuerto, Plaza de Armas)"
+                                   value="Aeropuerto Internacional Alfredo Rodríguez Ballón">
+                            <button type="button" class="sb-pin-btn" id="sbPinOrigin" title="Seleccionar origen en el mapa">📍</button>
+                        </div>
+                        <div class="sb-input-pill">
+                            <span class="sb-dot-dest"></span>
+                            <input type="text"
+                                   id="sbInputDest"
+                                   list="sbArequipaPlaces"
+                                   placeholder="Destino (ej. Mall Plaza Cayma, UNSA)"
+                                   value="Mall Plaza Cayma, Av. Ejército">
+                            <button type="button" class="sb-pin-btn" id="sbPinDest" title="Seleccionar destino en el mapa">📍</button>
+                        </div>
+                    </div>
+                    <datalist id="sbArequipaPlaces">
+                        <option value="Plaza de Armas de Arequipa, Cercado"></option>
+                        <option value="Aeropuerto Internacional Alfredo Rodríguez Ballón, Cerro Colorado"></option>
+                        <option value="Terminal Terrestre de Arequipa, Jacobo Hunter"></option>
+                        <option value="UNSA - Área de Ingenierías / Biomédicas, Av. Venezuela"></option>
+                        <option value="Universidad Tecnológica del Perú (UTP), Av. Tacna y Arica"></option>
+                        <option value="Mall Plaza Cayma, Av. Ejército"></option>
+                        <option value="Mall Aventura Porongoche, Paucarpata"></option>
+                        <option value="Parque Lambramani, José Luis Bustamante y Rivero"></option>
+                        <option value="Hospital General Honorio Delgado, Av. Daniel Alcides Carrión"></option>
+                        <option value="Hospital Goyeneche, Av. Goyeneche"></option>
+                        <option value="Plataforma Comercial Andrés Avelino Cáceres, J.L.B. y Rivero"></option>
+                        <option value="Terminal Pesquero Río Seco, Cono Norte"></option>
+                        <option value="Plaza de Cayma, Cayma"></option>
+                        <option value="Plaza de Yanahuara, Mirador de Yanahuara"></option>
+                        <option value="Plaza de Characato, Characato"></option>
+                        <option value="Molino de Sabandía, Sabandía"></option>
+                        <option value="Plaza San Martín de Socabaya, Socabaya"></option>
+                        <option value="Parque Mayta Cápac, Miraflores"></option>
+                    </datalist>
+                    <button type="button" class="sb-search-submit" id="sbSearchSubmit">Buscar rutas</button>
+                </div>
+            </div>
+
+            <!-- VISTA 2: RUTAS POR CONSORCIO (C2..C11) -->
+            <div id="sbViewRutas" class="sb-modal-scroll">
+                <div id="sbAgenciesContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            </div>
+
+            <!-- VISTA 3: VER TODO (241 LÍNEAS) -->
+            <div id="sbViewVerTodo" style="display: none; flex-direction: column; overflow: hidden; max-height: 545px;">
+                <div class="sb-all-filter-bar">
+                    <input type="text"
+                           id="sbAllFilterInput"
+                           class="sb-all-filter-input"
+                           placeholder="Buscar entre 241 líneas (ej. Enace, Cettar, Cayma, C2, C3...)">
+                </div>
+                <div id="sbAllLinesContainer" class="sb-modal-scroll" style="padding-top: 6px;"></div>
+            </div>
         </div>
 
-        <!-- Nodos de datos ocultos para el renderizador SVG del Centro de Control -->
-        <ul style="display: none;">
-            <c:forEach var="p" items="${rutaDestacada.paraderosIda()}">
-                <li class="paradero-wiki-item"
-                    data-orden="<c:out value='${p.orden()}'/>"
-                    data-nombre="<c:out value='${p.nombre()}'/>"
-                    data-lat="<c:out value='${p.latitud()}'/>"
-                    data-lon="<c:out value='${p.longitud()}'/>"
-                    data-url="<c:out value='${p.urlPuntoWikiRoutes()}'/>"></li>
-            </c:forEach>
-        </ul>
+        <div class="sb-results-drawer" id="sbResultsDrawer">
+            <div class="sb-results-header">
+                <h3 id="sbResultsCountTitle">12 rutas encontradas</h3>
+                <button type="button" class="sb-results-close" id="sbResultsCloseBtn" title="Cerrar resultados">&times;</button>
+            </div>
+            <div class="sb-results-list" id="sbResultsList"></div>
+        </div>
+
+        <div class="sb-route-info-toast" id="sbRouteToast">
+            <img src="" alt="" id="sbToastBusImg" style="height: 36px; width: auto; object-fit: contain;">
+            <div style="min-width: 0;">
+                <div id="sbToastRouteTitle" style="font-size: 14px; font-weight: 800; color: #0f172a;">C2 (Cono Norte)</div>
+                <div id="sbToastRouteSub" style="font-size: 12.5px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 310px;"></div>
+            </div>
+            <span id="sbToastStopsBadge" class="badge general" style="white-space: nowrap;">51 paradas</span>
+        </div>
+
+        <div class="sb-zoom-controls">
+            <button type="button" class="sb-zoom-btn" id="sbZoomIn" title="Acercar">+</button>
+            <button type="button" class="sb-zoom-btn" id="sbZoomOut" title="Alejar">&minus;</button>
+            <button type="button" class="sb-zoom-btn" id="sbCenterMap" title="Centrar mapa de Arequipa">◎</button>
+        </div>
     </div>
 </div>
 
-<script src="${pageContext.request.contextPath}/js/rutas-wikiroutes.js"></script>
+<script src="${pageContext.request.contextPath}/js/leaflet.js"></script>
+<script src="${pageContext.request.contextPath}/js/smartbus-data.js"></script>
+<script src="${pageContext.request.contextPath}/js/smartbus-arequipa.js"></script>
 </body>
 </html>

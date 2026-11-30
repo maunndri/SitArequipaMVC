@@ -14,11 +14,11 @@
   </properties>
 
   <dependencies>
-    <!-- Servlet API (lo provee Tomcat 8.5 / 9) -->
+    <!-- Servlet API (lo provee Tomcat 9) -->
     <dependency>
       <groupId>javax.servlet</groupId>
       <artifactId>javax.servlet-api</artifactId>
-      <version>3.1.0</version>
+      <version>4.0.1</version>
       <scope>provided</scope>
     </dependency>
     <!-- JSTL: <c:out> escapa HTML (anti-XSS) en las vistas -->
@@ -89,6 +89,19 @@
       <artifactId>junit-jupiter</artifactId>
       <version>5.10.0</version>
       <scope>test</scope>
+    </dependency>
+    <!-- Apache Tomcat 9 Embebido (provisto para servidor local persistente) -->
+    <dependency>
+      <groupId>org.apache.tomcat.embed</groupId>
+      <artifactId>tomcat-embed-core</artifactId>
+      <version>9.0.80</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.tomcat.embed</groupId>
+      <artifactId>tomcat-embed-jasper</artifactId>
+      <version>9.0.80</version>
+      <scope>provided</scope>
     </dependency>
   </dependencies>
 

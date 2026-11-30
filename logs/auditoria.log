@@ -336,3 +336,412 @@ Caused by: java.sql.SQLException: ERROR: syntax error at or near "SELECT" in tab
 	... 69 common frames omitted
 2026-11-29 01:45:04.590 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: ****-3-1F, Monto: S/ 10.00, Saldo anterior: S/ 3.50, Saldo nuevo: S/ 13.50, Comprobante: REC-20261010070000-376430
 2026-11-29 01:45:04.593 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: ****-3-1F, Monto: S/ 20.00, Saldo anterior: S/ 3.50, Saldo nuevo: S/ 23.50, Comprobante: REC-20261010070000-462712
+2026-11-29 01:47:07.766 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 01:47:07.789 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 01:47:09.036 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 01:47:09.194 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 01:47:10.104 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 01:47:10.104 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 18:15:34.333 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-803881
+2026-11-29 18:15:34.337 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-2G, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-851535
+2026-11-29 18:15:34.346 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-241800
+2026-11-29 18:15:34.349 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-148749
+2026-11-29 18:15:34.353 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-585101
+2026-11-29 18:15:34.406 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 2, Lector: LECTOR-001
+2026-11-29 18:15:34.407 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 99, Lector: LECTOR-001
+2026-11-29 18:15:34.412 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-9-99, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:15:34.414 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje - Tarjeta inexistente: ****-9-99
+2026-11-29 18:15:34.419 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: 04--****-C-01, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:15:34.435 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: 04--****-C-01, Nuevo Saldo: S/ 1.50
+2026-11-29 18:15:34.439 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-7-5J, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:15:34.440 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por TARJETA_BLOQUEADA - Tarjeta: ****-7-5J
+2026-11-29 18:15:34.442 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-8-6K, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:15:34.444 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por TARJETA_ANULADA - Tarjeta: ****-8-6K
+2026-11-29 18:15:34.448 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:15:34.449 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-3-1F, Nuevo Saldo: S/ 1.50
+2026-11-29 18:15:34.453 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-5-3H, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:15:34.453 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-5-3H, Nuevo Saldo: S/ 0.00
+2026-11-29 18:15:34.456 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-999
+2026-11-29 18:15:34.460 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-6-4I, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:15:34.460 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por SALDO_INSUFICIENTE - Tarjeta: ****-6-4I
+2026-11-29 18:15:34.462 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: 04--****-I-01, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:15:34.462 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: 04--****-I-01, Nuevo Saldo: S/ 1.30
+2026-11-29 18:15:34.465 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:15:34.466 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-3-1F, Nuevo Saldo: S/ 2.50
+2026-11-29 18:15:35.495 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] test.LibreriasComplementariasTest - Prueba unitaria de auditoría SLF4J completada exitosamente.
+2026-11-29 18:15:35.528 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [MANTENIMIENTO] Depuración de archivos temporales finalizada. Eliminados: 2
+2026-11-29 18:15:35.537 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [BACKUP 3-2-1] Respaldo generado: sitdb_backup_20261129_181535.sql (458 bytes) | SHA-256: f8b419614bf8407fac98d3281e32e9cbb54247f6b77a6203bd69e1fb1c2cc9c0
+2026-11-29 18:15:35.555 [main] INFO  [txId=TX-TEST0001 user=admin rol=ADMINISTRADOR ip=192.168.1.50] AUDITORIA_SIT - [AUDITORIA] accion=RECARGA_SALDO  [FAKE_LOG] | detalle=Tarjeta SIT-****-0001 recargada con S/ 20.00
+2026-11-29 18:15:35.555 [main] INFO  [txId=TX-TEST0001 user=admin rol=ADMINISTRADOR ip=192.168.1.50] AUDITORIA_SIT - [AUDITORIA] accion=RECARGA_SALDO  [FAKE_LOG] | detalle=Tarjeta SIT-****-0001 recargada con S/ 20.00
+2026-11-29 18:15:36.072 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [HEARTBEAT] Servicio activo. Modo: PostgreSQL JDBC (sitdb) | Tarjetas monitoreadas: 25 (latencia=1 ms)
+2026-11-29 18:15:36.117 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] filtro.CsrfFilter - Petición bloqueada por CSRF: POST /app/recargas desde 127.0.0.1
+2026-11-29 18:15:36.146 [main] ERROR [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] util.ManejadorErrores - Error inesperado [incidente 7a0b86a9]
+excepcion.PersistenciaException: Fallo en SELECT * FROM usuario
+	at test.PruebasSeguridadSemana14Test.erroresSqlNoSeMuestranAlUsuarioFinal(PruebasSeguridadSemana14Test.java:130)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.sql.SQLException: ERROR: syntax error at or near "SELECT" in table usuario_secreto
+	at test.PruebasSeguridadSemana14Test.erroresSqlNoSeMuestranAlUsuarioFinal(PruebasSeguridadSemana14Test.java:127)
+	... 69 common frames omitted
+2026-11-29 18:15:36.171 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: ****-3-1F, Monto: S/ 10.00, Saldo anterior: S/ 3.50, Saldo nuevo: S/ 13.50, Comprobante: REC-20261010070000-918562
+2026-11-29 18:15:36.178 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: ****-3-1F, Monto: S/ 20.00, Saldo anterior: S/ 3.50, Saldo nuevo: S/ 23.50, Comprobante: REC-20261010070000-265182
+2026-11-29 18:20:07.100 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 18:20:07.124 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 18:20:08.945 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 18:20:09.310 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 18:20:10.687 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 18:20:10.687 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 18:38:07.469 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-006856
+2026-11-29 18:38:07.472 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-2G, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-833597
+2026-11-29 18:38:07.478 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-496058
+2026-11-29 18:38:07.483 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-838573
+2026-11-29 18:38:07.487 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-234505
+2026-11-29 18:38:07.540 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 2, Lector: LECTOR-001
+2026-11-29 18:38:07.541 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 99, Lector: LECTOR-001
+2026-11-29 18:38:07.545 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-9-99, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:38:07.546 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje - Tarjeta inexistente: ****-9-99
+2026-11-29 18:38:07.550 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: 04--****-C-01, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:38:07.616 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: 04--****-C-01, Nuevo Saldo: S/ 1.50
+2026-11-29 18:38:07.631 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-7-5J, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:38:07.633 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por TARJETA_BLOQUEADA - Tarjeta: ****-7-5J
+2026-11-29 18:38:07.638 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-8-6K, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:38:07.641 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por TARJETA_ANULADA - Tarjeta: ****-8-6K
+2026-11-29 18:38:07.646 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:38:07.648 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-3-1F, Nuevo Saldo: S/ 1.50
+2026-11-29 18:38:07.655 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-5-3H, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:38:07.656 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-5-3H, Nuevo Saldo: S/ 0.00
+2026-11-29 18:38:07.663 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-999
+2026-11-29 18:38:07.670 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-6-4I, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:38:07.671 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por SALDO_INSUFICIENTE - Tarjeta: ****-6-4I
+2026-11-29 18:38:07.678 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: 04--****-I-01, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:38:07.679 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: 04--****-I-01, Nuevo Saldo: S/ 1.30
+2026-11-29 18:38:07.685 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-001
+2026-11-29 18:38:07.685 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-3-1F, Nuevo Saldo: S/ 2.50
+2026-11-29 18:38:08.596 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] test.LibreriasComplementariasTest - Prueba unitaria de auditoría SLF4J completada exitosamente.
+2026-11-29 18:38:08.630 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [MANTENIMIENTO] Depuración de archivos temporales finalizada. Eliminados: 2
+2026-11-29 18:38:08.641 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [BACKUP 3-2-1] Respaldo generado: sitdb_backup_20261129_183808.sql (458 bytes) | SHA-256: 32cccfcbb635fe92fe04133b4022cc00491a2a51ca94234724b1a07e219a6289
+2026-11-29 18:38:08.652 [main] INFO  [txId=TX-TEST0001 user=admin rol=ADMINISTRADOR ip=192.168.1.50] AUDITORIA_SIT - [AUDITORIA] accion=RECARGA_SALDO  [FAKE_LOG] | detalle=Tarjeta SIT-****-0001 recargada con S/ 20.00
+2026-11-29 18:38:08.652 [main] INFO  [txId=TX-TEST0001 user=admin rol=ADMINISTRADOR ip=192.168.1.50] AUDITORIA_SIT - [AUDITORIA] accion=RECARGA_SALDO  [FAKE_LOG] | detalle=Tarjeta SIT-****-0001 recargada con S/ 20.00
+2026-11-29 18:38:09.248 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [HEARTBEAT] Servicio activo. Modo: PostgreSQL JDBC (sitdb) | Tarjetas monitoreadas: 25 (latencia=1 ms)
+2026-11-29 18:38:09.305 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] filtro.CsrfFilter - Petición bloqueada por CSRF: POST /app/recargas desde 127.0.0.1
+2026-11-29 18:38:09.336 [main] ERROR [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] util.ManejadorErrores - Error inesperado [incidente a8546aae]
+excepcion.PersistenciaException: Fallo en SELECT * FROM usuario
+	at test.PruebasSeguridadSemana14Test.erroresSqlNoSeMuestranAlUsuarioFinal(PruebasSeguridadSemana14Test.java:130)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.sql.SQLException: ERROR: syntax error at or near "SELECT" in table usuario_secreto
+	at test.PruebasSeguridadSemana14Test.erroresSqlNoSeMuestranAlUsuarioFinal(PruebasSeguridadSemana14Test.java:127)
+	... 69 common frames omitted
+2026-11-29 18:38:09.364 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: ****-3-1F, Monto: S/ 10.00, Saldo anterior: S/ 3.50, Saldo nuevo: S/ 13.50, Comprobante: REC-20261010070000-840057
+2026-11-29 18:38:09.371 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: ****-3-1F, Monto: S/ 20.00, Saldo anterior: S/ 3.50, Saldo nuevo: S/ 23.50, Comprobante: REC-20261010070000-527105
+2026-11-29 18:43:31.872 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 18:43:31.897 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 18:43:32.628 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 18:43:32.831 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 18:43:33.689 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 18:43:33.689 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 18:47:15.601 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 18:47:15.619 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 18:47:16.895 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 18:47:17.276 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 18:47:18.644 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 18:47:18.644 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 18:48:05.288 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 18:48:05.307 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 18:48:06.030 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 18:48:06.153 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 18:48:06.636 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 18:48:06.636 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 18:51:50.751 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 18:51:50.770 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 18:51:51.419 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 18:51:51.579 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 18:51:52.874 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 18:51:52.874 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:17:54.721 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-563336
+2026-11-29 19:17:54.725 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-2G, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-322726
+2026-11-29 19:17:54.732 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-482328
+2026-11-29 19:17:54.734 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-363500
+2026-11-29 19:17:54.738 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: ****-3-1F, Perfil: UNIVERSITARIO, Monto Inicial: S/ 10.00, Comprobante: VTA-20261010070000-697401
+2026-11-29 19:17:54.781 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 2, Lector: LECTOR-001
+2026-11-29 19:17:54.783 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 99, Lector: LECTOR-001
+2026-11-29 19:17:54.786 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-9-99, Ruta: 1, Lector: LECTOR-001
+2026-11-29 19:17:54.787 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje - Tarjeta inexistente: ****-9-99
+2026-11-29 19:17:54.792 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: 04--****-C-01, Ruta: 1, Lector: LECTOR-001
+2026-11-29 19:17:54.811 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: 04--****-C-01, Nuevo Saldo: S/ 1.50
+2026-11-29 19:17:54.814 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-7-5J, Ruta: 1, Lector: LECTOR-001
+2026-11-29 19:17:54.814 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por TARJETA_BLOQUEADA - Tarjeta: ****-7-5J
+2026-11-29 19:17:54.816 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-8-6K, Ruta: 1, Lector: LECTOR-001
+2026-11-29 19:17:54.817 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por TARJETA_ANULADA - Tarjeta: ****-8-6K
+2026-11-29 19:17:54.821 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-001
+2026-11-29 19:17:54.821 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-3-1F, Nuevo Saldo: S/ 1.50
+2026-11-29 19:17:54.824 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-5-3H, Ruta: 1, Lector: LECTOR-001
+2026-11-29 19:17:54.826 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-5-3H, Nuevo Saldo: S/ 0.00
+2026-11-29 19:17:54.829 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-999
+2026-11-29 19:17:54.832 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-6-4I, Ruta: 1, Lector: LECTOR-001
+2026-11-29 19:17:54.832 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Rechazo de pasaje por SALDO_INSUFICIENTE - Tarjeta: ****-6-4I
+2026-11-29 19:17:54.836 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: 04--****-I-01, Ruta: 1, Lector: LECTOR-001
+2026-11-29 19:17:54.836 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: 04--****-I-01, Nuevo Saldo: S/ 1.30
+2026-11-29 19:17:54.839 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Iniciando cobro - Tarjeta: ****-3-1F, Ruta: 1, Lector: LECTOR-001
+2026-11-29 19:17:54.840 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.LectorServicio - Cobro exitoso - Tarjeta: ****-3-1F, Nuevo Saldo: S/ 2.50
+2026-11-29 19:17:55.877 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] test.LibreriasComplementariasTest - Prueba unitaria de auditoría SLF4J completada exitosamente.
+2026-11-29 19:17:55.908 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [MANTENIMIENTO] Depuración de archivos temporales finalizada. Eliminados: 2
+2026-11-29 19:17:55.917 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [BACKUP 3-2-1] Respaldo generado: sitdb_backup_20261129_191755.sql (458 bytes) | SHA-256: 007c1007f128a867be13044c4dc17d631266de9390d722c86cc2a35d0dc75914
+2026-11-29 19:17:55.931 [main] INFO  [txId=TX-TEST0001 user=admin rol=ADMINISTRADOR ip=192.168.1.50] AUDITORIA_SIT - [AUDITORIA] accion=RECARGA_SALDO  [FAKE_LOG] | detalle=Tarjeta SIT-****-0001 recargada con S/ 20.00
+2026-11-29 19:17:55.931 [main] INFO  [txId=TX-TEST0001 user=admin rol=ADMINISTRADOR ip=192.168.1.50] AUDITORIA_SIT - [AUDITORIA] accion=RECARGA_SALDO  [FAKE_LOG] | detalle=Tarjeta SIT-****-0001 recargada con S/ 20.00
+2026-11-29 19:17:56.643 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.MantenimientoServicio - [HEARTBEAT] Servicio activo. Modo: PostgreSQL JDBC (sitdb) | Tarjetas monitoreadas: 25 (latencia=1 ms)
+2026-11-29 19:17:56.723 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] filtro.CsrfFilter - Petición bloqueada por CSRF: POST /app/recargas desde 127.0.0.1
+2026-11-29 19:17:56.767 [main] ERROR [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] util.ManejadorErrores - Error inesperado [incidente 6fa6a80a]
+excepcion.PersistenciaException: Fallo en SELECT * FROM usuario
+	at test.PruebasSeguridadSemana14Test.erroresSqlNoSeMuestranAlUsuarioFinal(PruebasSeguridadSemana14Test.java:130)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.sql.SQLException: ERROR: syntax error at or near "SELECT" in table usuario_secreto
+	at test.PruebasSeguridadSemana14Test.erroresSqlNoSeMuestranAlUsuarioFinal(PruebasSeguridadSemana14Test.java:127)
+	... 69 common frames omitted
+2026-11-29 19:17:56.813 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: ****-3-1F, Monto: S/ 10.00, Saldo anterior: S/ 3.50, Saldo nuevo: S/ 13.50, Comprobante: REC-20261010070000-525893
+2026-11-29 19:17:56.821 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: ****-3-1F, Monto: S/ 20.00, Saldo anterior: S/ 3.50, Saldo nuevo: S/ 23.50, Comprobante: REC-20261010070000-800287
+2026-11-29 19:19:47.495 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:19:47.519 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:19:48.261 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 19:19:48.394 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 19:19:49.663 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:19:49.663 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:21:38.549 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:21:38.562 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:21:39.017 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 19:22:08.671 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:22:08.682 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:22:08.940 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 19:22:09.024 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 19:22:10.096 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:22:10.096 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:23:27.619 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:23:27.640 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:23:28.298 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 19:23:28.514 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 19:23:29.233 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:23:29.233 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:47:09.645 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:47:09.669 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:47:09.903 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 19:47:09.974 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 19:47:10.074 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:47:10.074 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:48:29.059 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:48:29.082 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:48:29.193 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 19:48:29.243 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 19:48:29.347 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:48:29.347 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:51:07.777 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_JWT_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:51:07.802 [main] WARN  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - SIT_CSRF_SECRET no configurado (o < 32 bytes). Se usará un secreto aleatorio temporal.
+2026-11-29 19:51:07.933 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Conexión exitosa a PostgreSQL (sitdb). Modo persistente JDBC ACTIVO.
+2026-11-29 19:51:07.993 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] controlador.Contenedor - Rutas y paraderos de WikiRoutes sincronizados en PostgreSQL (sitdb).
+2026-11-29 19:51:08.110 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:51:08.110 [main] INFO  [txId=SYSTEM user=ANONIMO rol=N/A ip=127.0.0.1] AUDITORIA_SIT - [AUDITORIA] accion=INICIO_SISTEMA | detalle=Contenedor SIT Arequipa inicializado (BD PostgreSQL activa=true)
+2026-11-29 19:52:13.910 [http-nio-8080-exec-5] INFO  [txId=TX-7492DBAE0B user=admin rol=ADMINISTRADOR ip=0:0:0:0:0:0:0:1] servicio.EmisionServicio - Emisión de tarjeta exitosa - Tarjeta: SIT-****-4778, Perfil: UNIVERSITARIO, Monto Inicial: S/ 15.00, Comprobante: VTA-20261129195213-266113
+2026-11-29 19:52:35.019 [http-nio-8080-exec-9] INFO  [txId=TX-AD9164BA2B user=admin rol=ADMINISTRADOR ip=0:0:0:0:0:0:0:1] servicio.RecargaServicio - Recarga exitosa - Tarjeta: SIT-****-4778, Monto: S/ 10.00, Saldo anterior: S/ 15.00, Saldo nuevo: S/ 25.00, Comprobante: REC-20261129195234-195206
+2026-11-29 19:52:49.591 [http-nio-8080-exec-6] INFO  [txId=TX-D990816737 user=admin rol=ADMINISTRADOR ip=0:0:0:0:0:0:0:1] servicio.LectorServicio - Iniciando cobro - Tarjeta: SIT-****-4778, Ruta: 3, Lector: LECTOR-001
+2026-11-29 19:52:49.797 [http-nio-8080-exec-6] INFO  [txId=TX-D990816737 user=admin rol=ADMINISTRADOR ip=0:0:0:0:0:0:0:1] servicio.LectorServicio - Cobro exitoso - Tarjeta: SIT-****-4778, Nuevo Saldo: S/ 24.30

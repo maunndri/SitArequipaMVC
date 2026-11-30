@@ -12,8 +12,9 @@ import javax.servlet.http.HttpServletResponse;
  * Registrado en web.xml (primer filtro de la cadena).
  */
 public class CabecerasSeguridadFilter implements Filter {
-    static final String CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
-        + "object-src 'none'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'";
+    static final String CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        + "img-src 'self' data: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://*.basemaps.cartocdn.com; "
+        + "object-src 'none'; connect-src 'self' https://nominatim.openstreetmap.org https://router.project-osrm.org; form-action 'self'; frame-ancestors 'none'; base-uri 'self'";
 
     @Override public void init(FilterConfig c) {}
     @Override public void destroy() {}
@@ -26,7 +27,7 @@ public class CabecerasSeguridadFilter implements Filter {
         HttpServletResponse resp = (HttpServletResponse) rs;
         resp.setHeader("X-Content-Type-Options", "nosniff");
         resp.setHeader("X-Frame-Options", "DENY");
-        resp.setHeader("Referrer-Policy", "no-referrer");
+        resp.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
         resp.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
         resp.setHeader("Cross-Origin-Opener-Policy", "same-origin");
         resp.setHeader("Content-Security-Policy", CSP);

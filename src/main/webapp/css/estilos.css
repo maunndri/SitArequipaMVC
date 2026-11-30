@@ -737,3 +737,684 @@ tbody tr:hover td {
     border-radius: 999px;
     font-size: 11px;
 }
+
+/* ============================================================================
+   INTERFAZ CARTOGRÁFICA SMART BUS AREQUIPA (TEMA CLARO + 12 CONSORCIOS + 241 RUTAS)
+   ============================================================================ */
+.sb-shell {
+    position: relative;
+    width: 100%;
+    height: 670px;
+    background: #f8fafc;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.14);
+    margin-top: 18px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.sb-shell.sb-fullscreen {
+    height: calc(100vh - 115px);
+    min-height: 620px;
+    margin-top: 10px;
+}
+
+/* Barra superior blanca estilo Smart Bus */
+.sb-topbar {
+    position: relative;
+    z-index: 650;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.sb-topbar-center {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sb-logo-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-right: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sb-logo-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #0f3b82;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    box-shadow: 0 2px 6px rgba(15, 59, 130, 0.25);
+}
+
+.sb-logo-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+}
+
+/* Botones de pestaña (Buscar, Rutas, Ver Todo) idénticos a Smart Bus */
+.sb-tab-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid transparent;
+    cursor: pointer;
+    margin: 0;
+    transition: all 0.16s ease;
+}
+
+.sb-tab-pill:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.sb-tab-pill.activo {
+    background: #1e293b;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(30, 41, 59, 0.25);
+}
+
+.sb-tab-pill.ver-todo {
+    background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(99, 102, 241, 0.32);
+}
+
+.sb-tab-pill.ver-todo:hover {
+    filter: brightness(1.06);
+    color: #ffffff;
+}
+
+.sb-tab-pill.ver-todo.activo {
+    box-shadow: 0 0 0 2.5px #c4b5fd, 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+/* Contador derecho "241 líneas v" cuando está en Ver Todo o ruta seleccionada */
+.sb-topbar-right {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sb-lines-toggle {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0;
+}
+
+.sb-lines-toggle:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+/* Píldora de ruta seleccionada en la barra superior (como "Smart Bus [bus] • Cettar") */
+.sb-selected-route-bar {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    border-left: 1px solid #e2e8f0;
+}
+
+.sb-selected-bus-img {
+    height: 26px;
+    width: auto;
+    object-fit: contain;
+}
+
+.sb-selected-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.sb-selected-pill:hover {
+    background: #f1f5f9;
+}
+
+.sb-color-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+}
+
+/* Lienzo del mapa callejero claro de Arequipa */
+.sb-map-canvas {
+    width: 100%;
+    height: calc(100% - 54px);
+    z-index: 1;
+    background: #eef2f6;
+}
+
+/* Tarjeta flotante central blanca estilo Smart Bus (sobre el mapa claro) */
+.sb-floating-modal {
+    position: absolute;
+    top: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 680px;
+    max-width: calc(100% - 28px);
+    max-height: calc(100% - 82px);
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22), 0 4px 14px rgba(15, 23, 42, 0.06);
+    z-index: 600;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sb-floating-modal.oculto {
+    display: none !important;
+}
+
+.sb-modal-scroll {
+    padding: 14px 16px;
+    overflow-y: auto;
+    max-height: 545px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Tarjetas de Consorcios C2..C11 en la pestaña "Rutas" */
+.sb-agency-card {
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: all 0.15s ease;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.sb-agency-card:hover {
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+}
+
+.sb-agency-header {
+    width: 100%;
+    background: #ffffff;
+    border: none;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    margin: 0;
+    text-align: left;
+    color: #0f172a;
+}
+
+.sb-agency-header:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.sb-agency-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sb-bus-thumb {
+    width: 58px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sb-bus-svg-fallback {
+    width: 54px;
+    height: 34px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.sb-agency-titles {
+    display: flex;
+    flex-direction: column;
+}
+
+.sb-agency-code {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.sb-agency-name {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.sb-agency-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sb-chevron {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+    color: #94a3b8;
+}
+
+.sb-agency-card.abierto .sb-chevron {
+    transform: rotate(180deg);
+}
+
+/* Lista desplegable de rutas dentro de cada Consorcio (ej. C2 Cono Norte -> 38 rutas) */
+.sb-agency-routes {
+    display: none;
+    border-top: 1px solid #f1f5f9;
+    background: #ffffff;
+    padding: 4px 0;
+}
+
+.sb-agency-card.abierto .sb-agency-routes {
+    display: block;
+}
+
+.sb-route-row {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #f8fafc;
+    padding: 11px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+    margin: 0;
+    color: #0f172a;
+    border-radius: 0;
+    transition: background 0.12s ease;
+}
+
+.sb-route-row:last-child {
+    border-bottom: none;
+}
+
+.sb-route-row:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.sb-route-row.activa {
+    background: #eff6ff;
+}
+
+.sb-route-row-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.sb-route-texts {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sb-route-short {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.sb-route-long {
+    font-size: 12.5px;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 450px;
+}
+
+.sb-route-stops-badge {
+    font-size: 12.5px;
+    color: #64748b;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Pestaña "Buscar" (Origen -> Destino + sugerencias en el mapa) */
+.sb-search-box {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sb-search-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+@media (max-width: 640px) {
+    .sb-search-inputs {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sb-input-pill {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 12px;
+    transition: border-color 0.15s ease;
+}
+
+.sb-input-pill:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.sb-dot-origin {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #10b981;
+    flex-shrink: 0;
+}
+
+.sb-dot-dest {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ef4444;
+    flex-shrink: 0;
+}
+
+.sb-input-pill input {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 2px 0 !important;
+    margin: 0 !important;
+    font-size: 13.5px !important;
+    color: #0f172a !important;
+    background: transparent !important;
+    width: 100%;
+}
+
+.sb-input-pill input:focus {
+    outline: none !important;
+}
+
+.sb-pin-btn {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    padding: 2px 4px;
+    margin: 0;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 6px;
+}
+
+.sb-pin-btn:hover, .sb-pin-btn.activo {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.sb-search-submit {
+    width: 100%;
+    background: #64748b;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0;
+    transition: background 0.15s ease;
+}
+
+.sb-search-submit:hover {
+    background: #334155;
+}
+
+/* Resultados de búsqueda en tarjeta flotante izquierda (idéntico a step_20.png) */
+.sb-results-drawer {
+    position: absolute;
+    top: 70px;
+    left: 16px;
+    width: 340px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100% - 90px);
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.2);
+    z-index: 590;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sb-results-drawer.visible {
+    display: flex;
+}
+
+.sb-results-header {
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sb-results-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.sb-results-close {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 2px 6px;
+    margin: 0;
+}
+
+.sb-results-close:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.sb-results-list {
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sb-option-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.sb-option-card:hover, .sb-option-card.activa {
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.14);
+}
+
+.sb-option-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.sb-option-top strong {
+    color: #0f172a;
+    font-weight: 800;
+}
+
+/* Buscador en "Ver Todo" ("Buscar entre 241 líneas...") */
+.sb-all-filter-bar {
+    padding: 14px 16px 6px;
+    background: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.sb-all-filter-input {
+    width: 100%;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    font-size: 13.5px !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+}
+
+/* Tarjeta flotante inferior izquierda con detalle de la ruta activa sobre el mapa */
+.sb-route-info-toast {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    z-index: 550;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+    display: none;
+    align-items: center;
+    gap: 14px;
+    max-width: 480px;
+}
+
+.sb-route-info-toast.visible {
+    display: flex;
+}
+
+/* Controles de zoom inferiores derechos estilo Smart Bus (+ / - / centrar) */
+.sb-zoom-controls {
+    position: absolute;
+    bottom: 24px;
+    right: 16px;
+    z-index: 550;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    overflow: hidden;
+}
+
+.sb-zoom-btn {
+    width: 36px;
+    height: 36px;
+    background: #ffffff;
+    color: #1e293b;
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 18px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+.sb-zoom-btn:last-child {
+    border-bottom: none;
+}
+
+.sb-zoom-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+
